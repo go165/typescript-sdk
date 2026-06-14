@@ -237,6 +237,8 @@ const result = await client.callTool({
 console.log(result.content);
 ```
 
+For long-running tool calls, pass a per-request `timeout` in the second `callTool()` argument instead of changing any client-wide defaults. If the tool reports progress, you can also combine `onprogress`, `resetTimeoutOnProgress`, and `maxTotalTimeout` on that same call.
+
 Tool results may include a `structuredContent` field — a machine-readable JSON object for programmatic use by the client application, complementing `content` which is for the LLM:
 
 ```ts source="../examples/client/src/clientGuide.examples.ts#callTool_structuredOutput"
